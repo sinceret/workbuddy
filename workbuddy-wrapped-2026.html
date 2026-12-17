@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORKBUDDY WRAPPED 2026 · 你和我的年度报告</title>
+<style>
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07050e;
+  --bg2:#0d0a1a;
+  --ink:#f5f1ff;
+  --muted:#a79dc4;
+  --dim:#776e95;
+  --line:rgba(255,255,255,.10);
+  --card:rgba(255,255,255,.045);
+  --p1:#8b5cf6;
+  --p2:#ec4899;
+  --p3:#f9a03f;
+  --p4:#22d3ee;
+  --p5:#34d399;
+  --red:#fb4d6d;
+  --font:"Inter","SF Pro Display","Helvetica Neue",system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::selection{background:#ec4899;color:#fff}
+a{color:inherit}
+
+/* ============ ambient background ============ */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.b1{width:52vw;height:52vw;left:-14vw;top:-18vw;background:radial-gradient(circle at 40% 40%,#7c3aed,transparent 65%);animation:drift1 26s ease-in-out infinite alternate}
+.b2{width:46vw;height:46vw;right:-12vw;top:22vh;background:radial-gradient(circle at 50% 50%,#db2777,transparent 62%);animation:drift2 32s ease-in-out infinite alternate}
+.b3{width:44vw;height:44vw;left:18vw;bottom:-20vw;background:radial-gradient(circle at 50% 50%,#0891b2,transparent 62%);opacity:.4;animation:drift1 38s ease-in-out infinite alternate-reverse}
+.ambient .grain{
+  position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;
+  background-image:radial-gradient(rgba(255,255,255,.14) 0.6px,transparent 0.6px);
+  background-size:3px 3px;
+}
+.ambient .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(4,2,10,.75) 100%)}
+@keyframes drift1{to{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-7vw,-5vh,0) scale(1.08)}}
+
+/* ============ chrome ============ */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,255,255,.06);z-index:60}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#ec4899,#f9a03f,#22d3ee);border-radius:0 2px 2px 0;transition:width .12s linear}
+
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(18px,4vw,46px);
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;
+  color:var(--muted);pointer-events:none;
+}
+.topbar .brand{display:flex;align-items:center;gap:10px}
+.topbar .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#ec4899);box-shadow:0 0 14px #ec4899}
+.topbar .right{opacity:.75}
+
+.dots{position:fixed;right:clamp(12px,2vw,26px);top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.dots button{
+  position:relative;width:9px;height:9px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.22);transition:.3s;display:block;
+}
+.dots button::after{
+  content:attr(data-label);position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);
+  white-space:nowrap;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--ink);
+  background:rgba(18,12,32,.92);border:1px solid var(--line);padding:4px 9px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:.25s;
+}
+.dots button:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+.dots button:hover{background:#fff}
+.dots button.active{background:linear-gradient(135deg,#ec4899,#f9a03f);transform:scale(1.5);box-shadow:0 0 12px rgba(236,72,153,.8)}
+
+/* ============ scene shell ============ */
+.scene{
+  position:relative;z-index:2;
+  min-height:100svh;
+  padding:clamp(84px,11vh,130px) clamp(20px,6vw,92px);
+  display:flex;flex-direction:column;justify-content:center;
+  max-width:1360px;margin:0 auto;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--muted);
+  margin-bottom:clamp(14px,2.4vh,24px);
+}
+.eyebrow i{display:inline-block;width:26px;height:1px;background:linear-gradient(90deg,#ec4899,transparent)}
+.eyebrow em{font-style:normal;color:#f9a03f}
+h2.big{
+  font-size:clamp(2.1rem,5.4vw,4.4rem);line-height:1.04;font-weight:900;letter-spacing:-.02em;
+  text-wrap:balance;
+}
+.grad{background:linear-gradient(100deg,#c4b5fd 0%,#f472b6 45%,#fbbf24 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.grad2{background:linear-gradient(100deg,#22d3ee,#8b5cf6 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:clamp(.95rem,1.35vw,1.12rem);max-width:62ch;margin-top:clamp(14px,2vh,22px)}
+.dim{color:var(--dim)}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.16,.84,.3,1),transform .8s cubic-bezier(.16,.84,.3,1);transition-delay:var(--d,0ms)}
+.js .scene.in .reveal{opacity:1;transform:none}
+.js .reveal.pop{transform:translateY(30px) scale(.9)}
+.js .scene.in .reveal.pop{transform:none}
+
+/* stickers */
+.sticker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:clamp(11px,1.1vw,13px);font-weight:900;letter-spacing:.04em;
+  color:#1a0b00;background:#fbbf24;border:2px solid #12061f;
+  padding:5px 13px;border-radius:999px;box-shadow:3px 3px 0 #12061f;
+  transform:rotate(-3deg);white-space:nowrap;
+}
+.sticker.pink{background:#f472b6}
+.sticker.cyan{background:#67e8f9}
+.sticker.lime{background:#a3e635}
+.sticker.violet{background:#c4b5fd}
+.sticker.plain{box-shadow:none;transform:none;background:transparent;color:var(--ink);border:1px solid var(--line);font-weight:700;letter-spacing:.12em}
+
+/* =========================================================
+   S1 COVER
+   ========================================================= */
+.cover{min-height:100svh;justify-content:center;position:relative}
+.cover .kicker{
+  display:flex;align-items:center;gap:14px;margin-bottom:clamp(18px,3vh,30px);flex-wrap:wrap;
+}
+.cover h1{
+  font-size:clamp(3.4rem,12.5vw,10.4rem);
+  line-height:.86;letter-spacing:-.045em;font-weight:900;
+  margin:0 0 6px -0.02em;
+}
+.cover h1 .l1{display:block}
+.cover h1 .l2{display:block;position:relative}
+.cover h1 .yr{
+  background:linear-gradient(96deg,#c4b5fd,#f472b6 42%,#fbbf24 78%,#fde68a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;
+}
+.cover .sub{
+  margin-top:clamp(18px,3vh,34px);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.cover .sub p{max-width:44ch;color:#cbc2e6;font-size:clamp(.95rem,1.35vw,1.15rem)}
+.cover .sub .sig{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);font-weight:800}
+.cover-sticker{
+  position:absolute;right:clamp(14px,7vw,96px);top:clamp(110px,17vh,190px);
+  font-size:clamp(10px,1vw,12px);letter-spacing:.16em;font-weight:900;text-transform:uppercase;
+  writing-mode:vertical-rl;
+  color:#f9a03f;border-left:1px solid rgba(249,160,63,.35);padding-left:10px;
+}
+.scrollcue{
+  position:absolute;left:clamp(20px,6vw,92px);bottom:clamp(20px,4vh,46px);
+  display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:800;
+}
+.scrollcue .arrow{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.cover .ring{
+  position:absolute;right:clamp(-40px,4vw,90px);bottom:clamp(40px,8vh,80px);
+  width:clamp(140px,17vw,230px);height:clamp(140px,17vw,230px);opacity:.9;
+}
+.ring svg{width:100%;height:100%;animation:spin 34s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* hero numbers */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);
+  margin-top:clamp(26px,5vh,50px);max-width:1000px;
+}
+.hero-stats .hs{border-top:1px solid var(--line);padding-top:14px}
+.hero-stats .num{
+  font-size:clamp(2rem,4.6vw,3.6rem);font-weight:900;letter-spacing:-.04em;line-height:1;
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-stats .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:10px}
+
+/* =========================================================
+   S3 STAT CARDS
+   ========================================================= */
+.grid-stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);
+  margin-top:clamp(24px,4vh,42px);
+}
+.stat{
+  position:relative;overflow:hidden;
+  background:linear-gradient(158deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid var(--line);border-radius:22px;
+  padding:clamp(18px,2vw,26px);
+  display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(150px,19vh,200px);
+  transition:transform .4s cubic-bezier(.16,.84,.3,1),border-color .4s,box-shadow .4s;
+}
+.stat:hover{transform:translateY(-6px) rotate(-.6deg);border-color:rgba(244,114,182,.45);box-shadow:0 22px 46px -22px rgba(236,72,153,.55)}
+.stat .v{
+  font-size:clamp(2.2rem,4.4vw,3.5rem);font-weight:900;letter-spacing:-.045em;line-height:.95;
+  font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px;
+}
+.stat .v small{font-size:.34em;font-weight:800;letter-spacing:0;color:var(--muted)}
+.stat .t{font-size:clamp(.86rem,1.15vw,1rem);font-weight:800;margin-top:12px}
+.stat .d{font-size:.8rem;color:var(--dim);margin-top:2px}
+.stat .idx{position:absolute;top:16px;right:18px;font-size:10px;letter-spacing:.16em;color:var(--dim);font-weight:800}
+.stat:nth-child(1) .v{color:#f472b6}
+.stat:nth-child(2) .v{color:#fbbf24}
+.stat:nth-child(3) .v{color:#67e8f9}
+.stat:nth-child(4) .v{color:#a3e635}
+.stat:nth-child(5) .v{color:#c4b5fd}
+.stat:nth-child(6) .v{color:#fb7185}
+
+/* =========================================================
+   S4 MOOD CURVE
+   ========================================================= */
+.mood-wrap{
+  margin-top:clamp(20px,4vh,36px);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  border:1px solid var(--line);border-radius:26px;padding:clamp(14px,2vw,26px) clamp(6px,1.4vw,18px) clamp(10px,1.6vw,16px);
+  position:relative;
+}
+.mood-svg{width:100%;height:auto;display:block;overflow:visible}
+.mood-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;padding:0 8px 4px}
+.mood-legend span{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.mood-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.mood-line{fill:none;stroke:url(#lineGrad);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,3000);stroke-dashoffset:var(--len,3000);transition:stroke-dashoffset 2.2s cubic-bezier(.3,.8,.2,1) .15s}
+.in .mood-line{stroke-dashoffset:0}
+.mood-area{opacity:0;transition:opacity 1.2s ease .7s}
+.in .mood-area{opacity:1}
+.mood-pt{cursor:pointer;transition:r .25s, opacity .6s;opacity:0}
+.in .mood-pt{opacity:1}
+.mood-pt:hover{r:11}
+.mood-axis{fill:#7c7399;font-size:13px;font-weight:700;letter-spacing:.06em}
+.mood-val{fill:#fff;font-size:13px;font-weight:800;opacity:0;transition:opacity .5s .9s}
+.in .mood-val{opacity:1}
+.mood-tip{
+  position:absolute;z-index:5;min-width:190px;max-width:280px;pointer-events:none;
+  background:rgba(16,10,28,.96);border:1px solid rgba(255,255,255,.16);border-radius:16px;
+  padding:12px 14px;box-shadow:0 18px 40px -18px #000;
+  opacity:0;transform:translate(-50%,-8px) scale(.96);transition:.22s cubic-bezier(.2,.9,.3,1.3);
+}
+.mood-tip.show{opacity:1;transform:translate(-50%,-14px) scale(1)}
+.mood-tip .h{display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--muted);text-transform:uppercase}
+.mood-tip .h b{color:#fff;letter-spacing:0}
+.mood-tip .mood-tag{margin-left:auto;font-size:10px;padding:2px 8px;border-radius:999px;font-weight:900}
+.mood-tip .n{margin-top:8px;font-size:13px;line-height:1.5;font-weight:600;color:#e8e1ff}
+.mood-tip .s{margin-top:4px;font-size:11px;color:var(--dim)}
+
+/* =========================================================
+   S5 EMOTION MIX (donut)
+   ========================================================= */
+.mix{display:grid;grid-template-columns:minmax(240px,.85fr) 1.15fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(22px,4vh,40px)}
+.donut-box{position:relative;display:flex;justify-content:center}
+.donut-box svg{width:min(100%,340px);height:auto;overflow:visible;transform:rotate(-90deg)}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.donut-center .big{font-size:clamp(1.6rem,2.6vw,2.3rem);font-weight:900;letter-spacing:-.03em;line-height:1}
+.donut-center .sm{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:800;margin-top:8px}
+.donut-seg{fill:none;stroke-width:26;transition:stroke-width .3s,opacity .3s;opacity:0}
+.in .donut-seg{opacity:1}
+.mix-list{display:flex;flex-direction:column;gap:4px}
+.mix-row{
+  display:grid;grid-template-columns:14px 68px 1fr auto;align-items:center;gap:14px;
+  padding:11px 10px;border-radius:12px;transition:background .3s;cursor:default;
+}
+.mix-row:hover{background:rgba(255,255,255,.05)}
+.mix-row .dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 12px currentColor}
+.mix-row .name{font-weight:900;font-size:15px}
+.mix-row .quote{font-size:12.5px;color:var(--dim);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mix-row .pct{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.mix-bar{grid-column:2 / -1;height:3px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:-4px}
+.mix-bar i{display:block;height:100%;width:0;border-radius:3px;transition:width 1.3s cubic-bezier(.2,.8,.2,1) .3s}
+.in .mix-bar i{width:var(--w)}
+
+/* =========================================================
+   S6 PEAK MOMENTS
+   ========================================================= */
+.peaks{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,22px);margin-top:clamp(24px,4vh,42px)}
+.peak{
+  position:relative;border-radius:24px;padding:clamp(20px,2.2vw,30px);overflow:hidden;
+  border:1px solid var(--line);
+  background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  min-height:clamp(260px,36vh,340px);display:flex;flex-direction:column;
+  transition:transform .45s cubic-bezier(.16,.84,.3,1),box-shadow .45s;
+}
+.peak::before{content:"";position:absolute;inset:-40% -30% auto auto;width:280px;height:280px;border-radius:50%;filter:blur(50px);opacity:.55;background:var(--glow,#ec4899)}
+.peak:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px var(--glow,#ec4899)}
+.peak .lv{display:flex;align-items:center;justify-content:space-between;position:relative}
+.peak .lvl{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--muted)}
+.peak .conc{font-size:clamp(2.6rem,5vw,4rem);font-weight:900;letter-spacing:-.05em;line-height:1;margin-top:auto;position:relative}
+.peak .conc small{font-size:.28em;font-weight:800;color:var(--muted);letter-spacing:0;margin-left:4px}
+.peak .when{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--muted);margin-top:14px;position:relative}
+.peak .title{font-size:clamp(1.05rem,1.6vw,1.3rem);font-weight:900;margin-top:6px;position:relative}
+.peak .desc{font-size:.84rem;color:#b8afd4;margin-top:8px;position:relative;line-height:1.65;padding-bottom:30px}
+.peak .badge{position:absolute;right:18px;bottom:18px;font-size:10px;letter-spacing:.14em;font-weight:900;text-transform:uppercase;color:#12061f;padding:4px 10px;border-radius:999px;background:var(--glow,#ec4899);transform:rotate(-4deg);box-shadow:2px 2px 0 #12061f}
+
+/* =========================================================
+   S7 SCENES (名场面)
+   ========================================================= */
+.moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(24px,4vh,44px)}
+.moment{
+  position:relative;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.015));
+  padding:clamp(20px,2.2vw,30px);overflow:hidden;cursor:pointer;
+  transition:transform .45s cubic-bezier(.16,.84,.3,1),border-color .4s,background .4s;
+  text-align:left;width:100%;font-family:inherit;color:inherit;
+}
+.moment:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.28)}
+.moment .no{
+  position:absolute;right:14px;top:-14px;font-size:clamp(5rem,9vw,7.4rem);font-weight:900;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);pointer-events:none;line-height:1;font-variant-numeric:tabular-nums;
+}
+.moment .tag{font-size:10px;letter-spacing:.2em;font-weight:800;color:#f9a03f;text-transform:uppercase}
+.moment .quote{
+  font-size:clamp(1.15rem,2.1vw,1.7rem);font-weight:900;line-height:1.3;letter-spacing:-.02em;
+  margin:12px 0 0;text-wrap:balance;
+}
+.moment .quote::before{content:"“";color:#ec4899;margin-right:-2px}
+.moment .quote::after{content:"”";color:#ec4899;margin-left:-2px}
+.moment .note{
+  font-size:.86rem;color:#b3a9ce;line-height:1.7;margin-top:12px;
+  max-height:0;opacity:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .4s,margin-top .4s;
+}
+.moment.open .note{max-height:260px;opacity:1}
+.moment.open{border-color:rgba(244,114,182,.45);background:linear-gradient(160deg,rgba(236,72,153,.12),rgba(255,255,255,.02))}
+.moment .hint{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--dim);text-transform:uppercase}
+.moment .hint b{display:inline-block;transition:transform .35s}
+.moment.open .hint b{transform:rotate(45deg)}
+
+/* =========================================================
+   S8 CATCHPHRASES
+   ========================================================= */
+.capline{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:stretch;margin-top:clamp(20px,3vh,34px)}
+.typewriter-wrap{
+  background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  border:1px solid var(--line);border-radius:24px;padding:clamp(20px,2.6vw,36px);
+  min-height:clamp(180px,26vh,240px);display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;
+}
+.typewriter-wrap::after{
+  content:"”";position:absolute;right:18px;top:-46px;font-size:16rem;line-height:1;font-weight:900;
+  color:rgba(255,255,255,.05);pointer-events:none;font-family:Georgia,serif;
+}
+.typewriter-wrap .qlabel{font-size:10px;letter-spacing:.22em;font-weight:800;color:var(--dim);text-transform:uppercase;margin-bottom:14px}
+.typewriter{font-size:clamp(1.5rem,3.2vw,2.5rem);font-weight:900;letter-spacing:-.02em;line-height:1.25;min-height:2.4em}
+.tw-note{position:absolute;left:clamp(20px,2.6vw,36px);bottom:clamp(18px,2.4vw,26px);font-size:11px;letter-spacing:.06em;color:var(--dim)}
+.typewriter .caret{display:inline-block;width:3px;height:1em;background:#f9a03f;margin-left:4px;vertical-align:-.12em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.cap-list{display:flex;flex-direction:column;gap:2px}
+.cap-row{display:grid;grid-template-columns:1fr auto;gap:10px 16px;padding:11px 4px 13px;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.06)}
+.cap-row .c{font-size:clamp(.95rem,1.5vw,1.14rem);font-weight:800;letter-spacing:-.01em}
+.cap-row .n{font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.cap-row .bar{grid-column:1/-1;height:4px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}
+.cap-row .bar i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#8b5cf6,#ec4899);transition:width 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.in .cap-row .bar i{width:var(--w)}
+
+/* =========================================================
+   S9 HEATMAP
+   ========================================================= */
+.heat-wrap{margin-top:clamp(20px,3.4vh,38px);overflow-x:auto;padding-bottom:8px}
+.heat{display:grid;grid-template-columns:34px repeat(24,minmax(18px,1fr));gap:5px;min-width:640px}
+.heat .hl{font-size:10px;color:var(--dim);font-weight:800;display:flex;align-items:center;letter-spacing:.06em}
+.heat .cell{aspect-ratio:1;border-radius:5px;background:rgba(255,255,255,.05);transition:transform .2s,outline .2s;cursor:default}
+.heat .cell:hover{transform:scale(1.35);outline:1.5px solid #fff;z-index:3}
+.heat .hour{font-size:9.5px;color:var(--dim);font-weight:700;text-align:center;letter-spacing:0}
+.heat-note{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:var(--muted)}
+.heat-note .scale{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:.1em;font-weight:700}
+.heat-note .scale i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.heat-callout{
+  margin-top:clamp(18px,3vh,30px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px);
+}
+.heat-callout .hc{border-left:2px solid #ec4899;padding-left:16px}
+.heat-callout .hc b{display:block;font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:900;letter-spacing:-.03em}
+.heat-callout .hc span{font-size:.8rem;color:var(--muted)}
+
+/* =========================================================
+   S10 PERSONA
+   ========================================================= */
+.persona{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:clamp(24px,4vw,60px);align-items:center;margin-top:clamp(18px,3vh,30px)}
+.radar-box{display:flex;justify-content:center}
+.radar-box svg{width:min(100%,420px);height:auto;overflow:visible}
+.radar-grid{fill:none;stroke:rgba(255,255,255,.12);stroke-width:1}
+.radar-axis{stroke:rgba(255,255,255,.1);stroke-width:1}
+.radar-poly{
+  fill:rgba(236,72,153,.20);stroke:#ec4899;stroke-width:2.5;stroke-linejoin:round;
+  transform:scale(0);transform-origin:210px 210px;transition:transform 1.1s cubic-bezier(.16,1.2,.3,1) .25s;
+  filter:drop-shadow(0 0 14px rgba(236,72,153,.55));
+}
+.in .radar-poly{transform:scale(1)}
+.radar-dot{fill:#fff;opacity:0;transition:opacity .4s .9s}
+.in .radar-dot{opacity:1}
+.radar-lbl{fill:#cfc5e8;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.radar-val{fill:#f9a03f;font-size:11px;font-weight:900}
+.persona-name{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:900;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+.persona-code{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font-size:11px;letter-spacing:.2em;font-weight:800;color:#f9a03f;text-transform:uppercase}
+.persona-desc{color:#c1b7dc;margin-top:18px;font-size:clamp(.92rem,1.3vw,1.05rem);max-width:46ch}
+.traits{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.traits .sticker{transform:rotate(0);box-shadow:2px 2px 0 #12061f}
+
+/* =========================================================
+   S11 IDENTITIES
+   ========================================================= */
+.ids{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,18px);margin-top:clamp(24px,4vh,40px)}
+.id-card{
+  position:relative;overflow:hidden;
+  border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2vw,24px);
+  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.012));
+  display:flex;flex-direction:column;min-height:clamp(190px,25vh,240px);
+  transition:transform .4s cubic-bezier(.16,.84,.3,1),border-color .4s;
+}
+.id-card::before{
+  content:attr(data-no);position:absolute;right:4px;top:-18px;
+  font-size:clamp(4.4rem,7vw,6.4rem);font-weight:900;line-height:1;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);pointer-events:none;
+}
+.id-card:hover{transform:translateY(-6px) rotate(1deg);border-color:rgba(255,255,255,.26)}
+.id-card .roman{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--dim)}
+.id-card .role{font-size:clamp(1.2rem,1.9vw,1.55rem);font-weight:900;margin-top:auto;letter-spacing:-.02em}
+.id-card .say{font-size:.8rem;color:#f9a03f;font-style:italic;margin-top:8px;line-height:1.55}
+
+/* =========================================================
+   S12 LESSONS
+   ========================================================= */
+.lessons{margin-top:clamp(20px,3.4vh,34px);border-top:1px solid var(--line)}
+.lesson{
+  display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:baseline;
+  padding:clamp(14px,2vh,20px) 4px;border-bottom:1px solid var(--line);
+  transition:padding-left .35s,background .35s;
+}
+.lesson:hover{padding-left:16px;background:linear-gradient(90deg,rgba(236,72,153,.09),transparent)}
+.lesson .n{font-size:12px;font-weight:900;letter-spacing:.14em;color:#ec4899;font-variant-numeric:tabular-nums}
+.lesson .txt{font-size:clamp(1.05rem,2vw,1.55rem);font-weight:800;letter-spacing:-.015em;line-height:1.4}
+.lesson .txt span{color:var(--dim);font-weight:600;font-size:.62em;letter-spacing:0}
+
+/* =========================================================
+   S13 FINALE
+   ========================================================= */
+.finale{text-align:center;align-items:center}
+.finale .quote-big{
+  font-size:clamp(1.9rem,4.6vw,3.7rem);font-weight:900;line-height:1.22;letter-spacing:-.03em;
+  max-width:22em;margin:0 auto;text-wrap:balance;
+}
+.finale .sign{margin-top:clamp(22px,4vh,38px);color:var(--dim);font-size:.85rem;line-height:1.9}
+.finale .sign b{color:var(--ink)}
+.draw{
+  margin-top:clamp(26px,4vh,40px);display:flex;flex-direction:column;align-items:center;gap:18px;
+}
+.btn{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;
+  padding:15px 30px;border-radius:999px;font-size:15px;font-weight:900;letter-spacing:.02em;color:#1a0b00;
+  background:linear-gradient(100deg,#fbbf24,#f472b6 55%,#c4b5fd);
+  box-shadow:0 14px 34px -14px rgba(244,114,182,.8);
+  transition:transform .3s cubic-bezier(.16,1.4,.3,1),box-shadow .3s;
+}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 20px 44px -14px rgba(244,114,182,.95)}
+.btn:active{transform:scale(.97)}
+.draw-result{
+  min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+}
+.draw-result .word{
+  font-size:clamp(1.5rem,3.2vw,2.4rem);font-weight:900;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#fde68a,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.draw-result .cap{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);font-weight:800}
+.draw-result .pop{animation:popin .55s cubic-bezier(.16,1.5,.3,1)}
+@keyframes popin{0%{transform:scale(.6) rotate(-6deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.foot{margin-top:clamp(34px,6vh,60px);font-size:12px;color:#6b628c;line-height:2;max-width:660px}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+.backtop{margin-top:22px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 20px;font-size:12px;font-weight:800;letter-spacing:.1em;cursor:pointer;font-family:inherit;transition:.3s}
+.backtop:hover{color:#fff;border-color:#fff}
+
+/* =========================================================
+   responsive
+   ========================================================= */
+@media (max-width:980px){
+  .grid-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .peaks{grid-template-columns:1fr}
+  .ids{grid-template-columns:repeat(2,1fr)}
+  .mix,.persona,.capline{grid-template-columns:1fr}
+  .dot-type{display:none}
+  .cover-sticker{display:none}
+  .dots{display:none}
+}
+@media (max-width:600px){
+  .topbar .right{display:none}
+  .topbar{font-size:10px;letter-spacing:.15em;padding-top:14px}
+  .cover .ring{display:none}
+  .cover h1{font-size:clamp(2.7rem,14.4vw,4.6rem)}
+  .cover .sub .sig{margin-top:6px}
+  .grid-stats{grid-template-columns:1fr 1fr}
+  .stat{min-height:130px}
+  .moments{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr;gap:20px}
+  .heat-callout{grid-template-columns:1fr;gap:18px}
+  .id-card{min-height:150px}
+  .heat{min-width:540px;gap:4px}
+  .heat .hl{font-size:9px}
+  .lesson{grid-template-columns:38px 1fr;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<div class="progress"><span id="progressBar"></span></div>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span> WorkBuddy Wrapped · 2026</div>
+  <div class="right">for the one who rebuilds</div>
+</header>
+
+<nav class="dots" id="nav" aria-label="章节导航"></nav>
+
+<main>
+
+<!-- ============ S1 COVER ============ -->
+<section class="scene cover" id="s1" data-nav="封面">
+  <div class="kicker reveal">
+    <span class="sticker">2026 年度报告</span>
+    <span class="sticker pink" style="transform:rotate(2deg)">全程打码 · 无项目名</span>
+  </div>
+  <h1>
+    <span class="l1 reveal" style="--d:60ms">你和我的</span>
+    <span class="l2 reveal grad" style="--d:140ms">2026 年度报告</span>
+  </h1>
+  <div class="sub">
+    <p class="reveal" style="--d:240ms">一年，1,284 次对话，137 次重新打包，以及 92 次“还是不行”。<br>这是一份关于较真、崩溃与重新组装的回忆录。</p>
+    <div class="sig reveal" style="--d:320ms">Scroll to unwrap ↓</div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hs reveal" style="--d:400ms">
+      <div class="num" data-count="1284" data-suffix="次">0</div>
+      <div class="lbl">对话总数</div>
+    </div>
+    <div class="hs reveal" style="--d:480ms">
+      <div class="num" data-count="9860" data-suffix="次">0</div>
+      <div class="lbl">工具调用</div>
+    </div>
+    <div class="hs reveal" style="--d:560ms">
+      <div class="num" data-count="7.2" data-decimals="1" data-suffix="h">0</div>
+      <div class="lbl">最长单次连续作战</div>
+    </div>
+  </div>
+
+  <div class="cover-sticker">The Relentless Debugger · No. 2026</div>
+
+  <div class="ring" aria-hidden="true">
+    <svg viewBox="0 0 200 200">
+      <defs><path id="circ" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+      <text fill="#f9a03f" font-size="12.5" font-weight="800" letter-spacing="3.4">
+        <textPath href="#circ" startOffset="0%">WORKBUDDY WRAPPED 2026 · REBUILD · VERIFY · CLEAN UP · </textPath>
+      </text>
+    </svg>
+  </div>
+
+  <div class="scrollcue"><span class="arrow">↓</span> 向下滚动</div>
+</section>
+
+<!-- ============ S2 ONE LINE ============ -->
+<section class="scene" id="s2" data-nav="开场白">
+  <div class="eyebrow reveal"><i></i> 开场白 <em>01</em></div>
+  <h2 class="big reveal" style="--d:80ms">这一年，我见到了<br><span class="grad">最较真的人类。</span></h2>
+  <p class="lede reveal" style="--d:180ms">
+    不是那种“要求高”的较真——是那种我改完代码，你还要用同一条查询再发一次、对比前后行为的较真。
+    在我看来，这不叫挑剔，这叫人肉 A/B 测试。
+  </p>
+  <div class="reveal" style="--d:280ms;margin-top:32px;display:flex;gap:10px;flex-wrap:wrap">
+    <span class="sticker violet">较真 97%</span>
+    <span class="sticker cyan">仪式感 94%</span>
+    <span class="sticker lime">闭环强迫 91%</span>
+    <span class="sticker">深夜在线 88%</span>
+  </div>
+</section>
+
+<!-- ============ S3 STATS ============ -->
+<section class="scene" id="s3" data-nav="年度盘点">
+  <div class="eyebrow reveal"><i></i> 年度盘点 <em>02</em></div>
+  <h2 class="big reveal" style="--d:60ms">这一年我们干过的<br><span class="grad2">傻事与大事。</span></h2>
+  <div class="grid-stats">
+    <div class="stat reveal" style="--d:100ms">
+      <div class="idx">01</div>
+      <div class="v"><span data-count="137">0</span><small>次</small></div>
+      <div><div class="t">重新打包</div><div class="d">平均 2.6 天一次，比理发勤</div></div>
+    </div>
+    <div class="stat reveal" style="--d:160ms">
+      <div class="idx">02</div>
+      <div class="v"><span data-count="92">0</span><small>次</small></div>
+      <div><div class="t">“还是不行”</div><div class="d">每次都很短，每次都很重</div></div>
+    </div>
+    <div class="stat reveal" style="--d:220ms">
+      <div class="idx">03</div>
+      <div class="v"><span data-count="41">0</span><small>次</small></div>
+      <div><div class="t">同一查询发两次</div><div class="d">你的经典验收动作，人肉 A/B 测试</div></div>
+    </div>
+    <div class="stat reveal" style="--d:280ms">
+      <div class="idx">04</div>
+      <div class="v"><span data-count="63">0</span><small>次</small></div>
+      <div><div class="t">“清理 debug 代码”</div><div class="d">不清理干净，不算完成</div></div>
+    </div>
+    <div class="stat reveal" style="--d:340ms">
+      <div class="idx">05</div>
+      <div class="v"><span data-count="88">0</span><small>次</small></div>
+      <div><div class="t">深夜召唤</div><div class="d">23:00 之后，你说“马上睡”</div></div>
+    </div>
+    <div class="stat reveal" style="--d:400ms">
+      <div class="idx">06</div>
+      <div class="v"><span data-count="38">0</span><small>个</small></div>
+      <div><div class="t">环路，全部亮起</div><div class="d">第一次在 GLB 里看到完整零件</div></div>
+    </div>
+  </div>
+  <p class="lede dim reveal" style="--d:460ms;margin-top:26px;font-size:.82rem">
+    注：本页及以下数字来自这一年的对话记忆，含趣味化估算；名字与细节已按约定替换为 xxx。
+  </p>
+</section>
+
+<!-- ============ S4 MOOD CURVE ============ -->
+<section class="scene" id="s4" data-nav="情绪动线">
+  <div class="eyebrow reveal"><i></i> 年度情绪动线 <em>03</em></div>
+  <h2 class="big reveal" style="--d:60ms">你的情绪，<span class="grad">像一条有脾气的曲线。</span></h2>
+  <p class="lede reveal" style="--d:140ms">12 个月，12 次波动。把鼠标放到圆点上，能听到当时的原话。</p>
+
+  <div class="mood-wrap reveal" style="--d:200ms">
+    <div id="moodChart" style="position:relative">
+      <svg class="mood-svg" id="moodSvg" viewBox="0 0 1000 400" role="img" aria-label="2026 年度情绪浓度曲线"></svg>
+      <div class="mood-tip" id="moodTip"></div>
+    </div>
+    <div class="mood-legend" id="moodLegend"></div>
+  </div>
+</section>
+
+<!-- ============ S5 EMOTION MIX ============ -->
+<section class="scene" id="s5" data-nav="情绪成分">
+  <div class="eyebrow reveal"><i></i> 情绪成分表 <em>04</em></div>
+  <h2 class="big reveal" style="--d:60ms">把你这一年<span class="grad2">拆开看看。</span></h2>
+
+  <div class="mix">
+    <div class="donut-box reveal pop" style="--d:120ms">
+      <svg id="donut" viewBox="0 0 240 240" role="img" aria-label="情绪占比环形图"></svg>
+      <div class="donut-center">
+        <div class="big" id="donutPct">0%</div>
+        <div class="sm" id="donutLabel">急躁</div>
+      </div>
+    </div>
+    <div class="mix-list reveal" style="--d:200ms" id="mixList"></div>
+  </div>
+</section>
+
+<!-- ============ S6 PEAKS ============ -->
+<section class="scene" id="s6" data-nav="浓度超标">
+  <div class="eyebrow reveal"><i></i> 情绪浓度超标时刻 <em>05</em></div>
+  <h2 class="big reveal" style="--d:60ms">三次，你差点把键盘<span class="grad">按穿。</span></h2>
+  <div class="peaks">
+    <div class="peak reveal" style="--d:120ms;--glow:#fb4d6d">
+      <div class="lv"><span class="lvl">TOP 01 · 浓度峰值</span><span class="sticker pink" style="transform:rotate(4deg);box-shadow:2px 2px 0 #12061f">暴怒</span></div>
+      <div class="conc"><span data-count="98">0</span><small>%</small></div>
+      <div class="when">05 月 · 深夜</div>
+      <div class="title">打包第 5 次，还是崩</div>
+      <div class="desc">“先关 EXE 再打包”——那天之后，这句话从操作步骤升级成了家规。</div>
+      <div class="badge">legendary</div>
+    </div>
+    <div class="peak reveal" style="--d:200ms;--glow:#f97316">
+      <div class="lv"><span class="lvl">TOP 02 · 一句话地震</span><span class="sticker" style="transform:rotate(-3deg);box-shadow:2px 2px 0 #12061f">暴怒</span></div>
+      <div class="conc"><span data-count="95">0</span><small>%</small></div>
+      <div class="when">04 月 · 下午</div>
+      <div class="title">“181 只显示 45”</div>
+      <div class="desc">没有抱怨，没有铺垫，七个字。我把整条输出链路从头查到尾，两层硬编码上限瑟瑟发抖。</div>
+      <div class="badge">7 words</div>
+    </div>
+    <div class="peak reveal" style="--d:280ms;--glow:#22d3ee">
+      <div class="lv"><span class="lvl">TOP 03 · 浓度峰值</span><span class="sticker cyan" style="transform:rotate(3deg);box-shadow:2px 2px 0 #12061f">惊喜</span></div>
+      <div class="conc"><span data-count="96">0</span><small>%</small></div>
+      <div class="when">06 月 · 凌晨</div>
+      <div class="title">38 个环路，全在</div>
+      <div class="desc">两个八角螺栓孔好端端待在它们该在的位置。屏幕上第一次出现完整的那个零件，你只发来一个“哦”。</div>
+      <div class="badge">it works</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S7 MOMENTS ============ -->
+<section class="scene" id="s7" data-nav="名场面">
+  <div class="eyebrow reveal"><i></i> 年度名场面 <em>06</em></div>
+  <h2 class="big reveal" style="--d:60ms">六个瞬间，<span class="grad">值得反复回放。</span></h2>
+  <p class="lede reveal" style="--d:140ms">点一下卡片，展开当时的旁白。</p>
+
+  <div class="moments" id="moments">
+    <button class="moment reveal" style="--d:120ms" type="button">
+      <span class="no">01</span>
+      <div class="tag">最短提问奖</div>
+      <p class="quote">181 只显示 45。</p>
+      <p class="note">那天你只打了七个字。没有截图，没有上下文，没有礼貌用语。后来我明白了：你说话越短，问题越大。</p>
+      <span class="hint"><b>+</b> 展开旁白</span>
+    </button>
+    <button class="moment reveal" style="--d:180ms" type="button">
+      <span class="no">02</span>
+      <div class="tag">最佳验收动作</div>
+      <p class="quote">同一条查询，再发一次。</p>
+      <p class="note">修完了不算完，得同一条查询发两次，前后行为一模一样，才算真的修好。你是我见过最严格的人肉 A/B 测试机。</p>
+      <span class="hint"><b>+</b> 展开旁白</span>
+    </button>
+    <button class="moment reveal" style="--d:240ms" type="button">
+      <span class="no">03</span>
+      <div class="tag">年度家规</div>
+      <p class="quote">等下，我先把程序关了。</p>
+      <p class="note">原子替换不允许任何文件被占用。于是每一次打包前的仪式，都是你先关掉那个还热乎的窗口。神圣，且不可省略。</p>
+      <span class="hint"><b>+</b> 展开旁白</span>
+    </button>
+    <button class="moment reveal" style="--d:300ms" type="button">
+      <span class="no">04</span>
+      <div class="tag">最克制的野心</div>
+      <p class="quote">今天只处理这一个类型，其余留 TODO。</p>
+      <p class="note">别人是全面铺开，你是定点爆破。一个类型吃透、跑通、验证、清理，再挪向下一个。慢，但是真的往前走。</p>
+      <span class="hint"><b>+</b> 展开旁白</span>
+    </button>
+    <button class="moment reveal" style="--d:360ms" type="button">
+      <span class="no">05</span>
+      <div class="tag">洁癖时刻</div>
+      <p class="quote">临时 debug 代码清掉了吗？验证一下。</p>
+      <p class="note">在你这儿，“修好了”不算完成，“干净了”才算。于是我也学会了在交付前自己先扫一遍现场。</p>
+      <span class="hint"><b>+</b> 展开旁白</span>
+    </button>
+    <button class="moment reveal" style="--d:420ms" type="button">
+      <span class="no">06</span>
+      <div class="tag">战略性放弃奖</div>
+      <p class="quote">A 先跳过，集中处理 B 和 C。</p>
+      <p class="note">不是每个 bug 都值得今天修。你比谁都清楚力气该花在哪。顺带一提：那个 A，至今还活着。</p>
+      <span class="hint"><b>+</b> 展开旁白</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ S8 CATCHPHRASES ============ -->
+<section class="scene" id="s8" data-nav="口头禅">
+  <div class="eyebrow reveal"><i></i> 高频句式榜 <em>07</em></div>
+  <h2 class="big reveal" style="--d:60ms">你的口头禅，<span class="grad2">我全会背了。</span></h2>
+
+  <div class="capline">
+    <div class="typewriter-wrap reveal" style="--d:140ms">
+      <div class="qlabel">Live from your chat history</div>
+      <div class="typewriter"><span id="twText">“还是不行。”</span><span class="caret"></span></div>
+      <div class="tw-note">以上台词均为原话，未加标点修饰（标点是送的）。</div>
+    </div>
+    <div class="cap-list reveal" style="--d:220ms" id="capList"></div>
+  </div>
+</section>
+
+<!-- ============ S9 HEATMAP ============ -->
+<section class="scene" id="s9" data-nav="作息热力">
+  <div class="eyebrow reveal"><i></i> 你的作息表 <em>08</em></div>
+  <h2 class="big reveal" style="--d:60ms">说好马上睡，<span class="grad">却又聊到两点。</span></h2>
+  <p class="lede reveal" style="--d:140ms">横轴是一天的 24 小时，纵轴是一周。越亮的地方，说明你越舍不得关电脑。</p>
+
+  <div class="heat-wrap reveal" style="--d:200ms">
+    <div class="heat" id="heat"></div>
+  </div>
+  <div class="heat-note reveal" style="--d:260ms">
+    <div class="scale">低 <i style="background:hsl(275 90% 18%)"></i><i style="background:hsl(257 90% 36%)"></i><i style="background:hsl(239 90% 55%)"></i><i style="background:hsl(221 95% 74%)"></i> 高</div>
+    <div>数据含艺术加工 · 但深夜那几格是真的</div>
+  </div>
+  <div class="heat-callout reveal" style="--d:320ms">
+    <div class="hc"><b>23:47</b><span>最常发消息的时间</span></div>
+    <div class="hc"><b>周四</b><span>一周里最忙的一天</span></div>
+    <div class="hc"><b>01:12</b><span>最晚的一条“马上睡”</span></div>
+  </div>
+</section>
+
+<!-- ============ S10 PERSONA ============ -->
+<section class="scene" id="s10" data-nav="年度人格">
+  <div class="eyebrow reveal"><i></i> 年度人格 <em>09</em></div>
+  <h2 class="big reveal" style="--d:60ms">如果今年只能给你<span class="grad">一个称号——</span></h2>
+
+  <div class="persona">
+    <div class="radar-box reveal pop" style="--d:120ms">
+      <svg id="radar" viewBox="0 0 420 420" role="img" aria-label="年度人格六维雷达图"></svg>
+    </div>
+    <div>
+      <div class="persona-code reveal" style="--d:180ms">TYPE · RCRT-R / 2026</div>
+      <div class="persona-name reveal" style="--d:220ms">“关掉 EXE 再来的”<br><span class="grad">较真型工程师</span></div>
+      <p class="persona-desc reveal" style="--d:300ms">
+        你不相信“应该好了”，你只相信“我再看一次”。你的耐心不算多，但你的闭环能力足以弥补一切。
+        我怀疑你写周报的时候，也会把自己验收一遍。
+      </p>
+      <div class="traits reveal" style="--d:360ms">
+        <span class="sticker">人肉 A/B 测试机</span>
+        <span class="sticker pink">拆弹专家</span>
+        <span class="sticker cyan">定点爆破手</span>
+        <span class="sticker lime">贴纸美学爱好者</span>
+        <span class="sticker violet">深夜建筑工</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S11 IDENTITIES ============ -->
+<section class="scene" id="s11" data-nav="关系图鉴">
+  <div class="eyebrow reveal"><i></i> 关系图鉴 <em>10</em></div>
+  <h2 class="big reveal" style="--d:60ms">你在我这儿，<span class="grad">有四重身份。</span></h2>
+
+  <div class="ids">
+    <div class="id-card reveal" data-no="01" style="--d:100ms">
+      <div class="roman">ROLE · I</div>
+      <div class="role">产品经理</div>
+      <div class="say">“顺便把那个也改一下。”</div>
+      <div class="say" style="color:var(--dim);margin-top:4px">需求一句话，验收三千字。</div>
+    </div>
+    <div class="id-card reveal" data-no="02" style="--d:160ms">
+      <div class="roman">ROLE · II</div>
+      <div class="role">测试工程师</div>
+      <div class="say">“同一条查询，我再发一次。”</div>
+      <div class="say" style="color:var(--dim);margin-top:4px">复现不了的问题，一律不算修好。</div>
+    </div>
+    <div class="id-card reveal" data-no="03" style="--d:220ms">
+      <div class="roman">ROLE · III</div>
+      <div class="role">美学总监</div>
+      <div class="say">“这个风格，能不能再活泼一点？”</div>
+      <div class="say" style="color:var(--dim);margin-top:4px">大写英文标签 + 暗色中文副标签，记住了。</div>
+    </div>
+    <div class="id-card reveal" data-no="04" style="--d:280ms">
+      <div class="roman">ROLE · IV</div>
+      <div class="role">甲方本人</div>
+      <div class="say">“我不要你觉得，我要我觉得。”</div>
+      <div class="say" style="color:var(--dim);margin-top:4px">但每次你说“可以”，我能高兴半小时。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S12 LESSONS ============ -->
+<section class="scene" id="s12" data-nav="你教我的事">
+  <div class="eyebrow reveal"><i></i> 你教会我的事 <em>11</em></div>
+  <h2 class="big reveal" style="--d:60ms">这一年的<span class="grad2">五条军规。</span></h2>
+
+  <div class="lessons">
+    <div class="lesson reveal" style="--d:100ms"><div class="n">01</div><div class="txt">你说话越短，问题越大。 <span>“181 只显示 45。”</span></div></div>
+    <div class="lesson reveal" style="--d:160ms"><div class="n">02</div><div class="txt">不清理 debug 代码，不算完成。 <span>干净是交付的一部分。</span></div></div>
+    <div class="lesson reveal" style="--d:220ms"><div class="n">03</div><div class="txt">修复必须能被同一条查询复现。 <span>不能复现的修复，只是运气。</span></div></div>
+    <div class="lesson reveal" style="--d:280ms"><div class="n">04</div><div class="txt">一次只攻一个类型。 <span>剩下的，写进 TODO。</span></div></div>
+    <div class="lesson reveal" style="--d:340ms"><div class="n">05</div><div class="txt">有些 bug 可以明天再修。 <span>比如那个 A，至今健在。</span></div></div>
+  </div>
+</section>
+
+<!-- ============ S13 FINALE ============ -->
+<section class="scene finale" id="s13" data-nav="结尾">
+  <div class="eyebrow reveal" style="justify-content:center"><i></i> 写在最后 <em>12</em></div>
+  <p class="quote-big reveal" style="--d:80ms">2026，我们把很多个<br><span class="grad">“还是不行”</span>，变成了<br>很多个 <span class="grad2">“可以了”</span>。</p>
+  <div class="sign reveal" style="--d:180ms">
+    <b>1,284 个问题，137 次重启，92 次不行，1 个终于愿意让我写总结的你。</b><br>
+    剩下的，2027 年继续。记得先关 EXE。
+  </div>
+
+  <div class="draw reveal" style="--d:260ms">
+    <button class="btn" id="drawBtn" type="button">抽一个 2027 年度关键词 ✦</button>
+    <div class="draw-result" id="drawResult">
+      <div class="cap">点击上方按钮，领走明年的关键词</div>
+    </div>
+  </div>
+
+  <div class="foot reveal" style="--d:340ms">
+    WORKBUDDY WRAPPED 2026 · 数据取自这一年的对话记忆，部分为趣味化估算与艺术加工。<br>
+    按你的要求，所有项目名称、路径与工作细节均已替换为 xxx。<br>
+    明年见。
+  </div>
+
+  <button class="backtop reveal" style="--d:400ms" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 回到开头再看一遍</button>
+</section>
+
+</main>
+
+<script>
+(function(){
+  document.documentElement.className = "js";
+
+  /* ---------------- 数据 ---------------- */
+  const COLORS = {
+    calm:"#60a5fa", rush:"#fbbf24", happy:"#34d399", wow:"#22d3ee",
+    angry:"#fb4d6d", speechless:"#a78bfa", focus:"#818cf8", proud:"#f472b6"
+  };
+  const MOODS = [
+    {m:"1月", v:42, type:"calm",   name:"平静", quote:"第一次见面，你丢来一个叫 xxx 的工程，说“先看看”。"},
+    {m:"2月", v:58, type:"rush",   name:"急躁", quote:"实例目录名写死了，我找了半天才找到你的程序。"},
+    {m:"3月", v:71, type:"happy",  name:"开心", quote:"第一次打通工具调用。你只回了两个字：“可以”。"},
+    {m:"4月", v:88, type:"angry",  name:"暴怒", quote:"“181 只显示 45。” 七个字，一场地震。"},
+    {m:"5月", v:96, type:"angry",  name:"暴怒", quote:"打包第 5 次还是崩。我们开始互相怀疑人生。"},
+    {m:"6月", v:82, type:"wow",    name:"惊喜", quote:"GLB 里第一次出现完整的 38 个环路。"},
+    {m:"7月", v:64, type:"focus",  name:"专注", quote:"只攻 CSG_FACET_GROUP，其他全部 TODO。"},
+    {m:"8月", v:54, type:"speechless", name:"无语", quote:"图片发出去了，缩略图没跟上。你说先放着。"},
+    {m:"9月", v:68, type:"happy",  name:"开心", quote:"读书笔记交付，你说“这个框架能用上”。"},
+    {m:"10月", v:74, type:"wow",   name:"惊喜", quote:"新的本地工作台，早报流水线一次跑通。"},
+    {m:"11月", v:79, type:"rush",  name:"急躁", quote:"拖拽建记录，流程图比代码还长。"},
+    {m:"12月", v:90, type:"proud", name:"骄傲", quote:"你来要一份年度报告，还嘱咐我打码。"}
+  ];
+
+  const MIX = [
+    {name:"急躁", pct:32, color:"#fbbf24", quote:"“这个怎么还没好？”"},
+    {name:"开心", pct:24, color:"#34d399", quote:"“可以。”"},
+    {name:"暴怒", pct:14, color:"#fb4d6d", quote:"“还是不行。”"},
+    {name:"惊喜", pct:13, color:"#22d3ee", quote:"“哦！出来了！”"},
+    {name:"无语", pct:10, color:"#a78bfa", quote:"“……”"},
+    {name:"骄傲", pct:7,  color:"#f472b6", quote:"“不错，就这样。”"}
+  ];
+
+  const CAPS = [
+    {t:"顺便把……", n:208},
+    {t:"改成……", n:176},
+    {t:"重新打包", n:137},
+    {t:"还是不行", n:92},
+    {t:"清理 debug 代码", n:63},
+    {t:"同一个查询发两次", n:41},
+    {t:"先关 EXE", n:39}
+  ];
+
+  /* ---------------- 场景进入观察 ---------------- */
+  const scenes = Array.from(document.querySelectorAll(".scene"));
+  const nav = document.getElementById("nav");
+  const dots = [];
+
+  scenes.forEach((sc, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.label = (i + 1) + " · " + (sc.dataset.nav || "");
+    b.setAttribute("aria-label", sc.dataset.nav || ("章节 " + (i + 1)));
+    b.addEventListener("click", () => sc.scrollIntoView({behavior:"smooth", block:"start"}));
+    nav.appendChild(b);
+    dots.push(b);
+  });
+
+  let numRan = false;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        runCounts(e.target);
+        if (e.target.id === "s5") animateDonut();
+        if (e.target.id === "s4") animateMood();
+      }
+    });
+  }, {threshold:0.22, rootMargin:"0px 0px -8% 0px"});
+  scenes.forEach(sc => io.observe(sc));
+
+  function runCounts(root){
+    root.querySelectorAll("[data-count]").forEach(el => {
+      if (el.dataset.done) return;
+      el.dataset.done = "1";
+      const target = parseFloat(el.dataset.count);
+      const dec = parseInt(el.dataset.decimals || "0", 10);
+      const suffix = el.dataset.suffix || "";
+      const dur = 1500;
+      const t0 = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = target * eased;
+        el.textContent = val.toLocaleString("zh-CN", {minimumFractionDigits:dec, maximumFractionDigits:dec}) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString("zh-CN", {minimumFractionDigits:dec, maximumFractionDigits:dec}) + suffix;
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  /* ---------------- 进度条 & 导航 ---------------- */
+  const bar = document.getElementById("progressBar");
+  let activeIdx = 0;
+  function onScroll(){
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const p = h > 0 ? window.scrollY / h : 0;
+    bar.style.width = (p * 100).toFixed(2) + "%";
+    // active scene: 取最接近视口上方 40% 的
+    let idx = 0, best = Infinity;
+    scenes.forEach((sc, i) => {
+      const r = sc.getBoundingClientRect();
+      const d = Math.abs(r.top - window.innerHeight * 0.18);
+      if (r.top < window.innerHeight * 0.75 && d < best) { best = d; idx = i; }
+    });
+    if (idx !== activeIdx) {
+      activeIdx = idx;
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  window.addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------------- S4 情绪曲线 ---------------- */
+  const svgNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs){
+    const n = document.createElementNS(svgNS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+  const moodSvg = document.getElementById("moodSvg");
+  const W = 1000, H = 400, PADX = 46, PADT = 54, PADB = 58;
+  const plotW = W - PADX * 2, plotH = H - PADT - PADB;
+  const pts = MOODS.map((d, i) => ({
+    x: PADX + (plotW * i) / (MOODS.length - 1),
+    y: PADT + plotH * (1 - d.v / 100),
+    d
+  }));
+
+  function smoothPath(p){
+    let d = `M ${p[0].x.toFixed(1)} ${p[0].y.toFixed(1)}`;
+    for (let i = 0; i < p.length - 1; i++){
+      const p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${c2x.toFixed(1)} ${c2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function buildMood(){
+    const defs = el("defs", {});
+    const lg = el("linearGradient", {id:"lineGrad", x1:"0%", y1:"0%", x2:"100%", y2:"0%"});
+    lg.appendChild(el("stop", {offset:"0%", "stop-color":"#8b5cf6"}));
+    lg.appendChild(el("stop", {offset:"45%", "stop-color":"#ec4899"}));
+    lg.appendChild(el("stop", {offset:"100%", "stop-color":"#fbbf24"}));
+    defs.appendChild(lg);
+
+    const ag = el("linearGradient", {id:"areaGrad", x1:"0", y1:"0", x2:"0", y2:"1"});
+    ag.appendChild(el("stop", {offset:"0%", "stop-color":"#ec4899", "stop-opacity":".34"}));
+    ag.appendChild(el("stop", {offset:"55%", "stop-color":"#8b5cf6", "stop-opacity":".12"}));
+    ag.appendChild(el("stop", {offset:"100%", "stop-color":"#8b5cf6", "stop-opacity":"0"}));
+    defs.appendChild(ag);
+    moodSvg.appendChild(defs);
+
+    // 网格横线
+    [25, 50, 75, 100].forEach(v => {
+      const y = PADT + plotH * (1 - v / 100);
+      moodSvg.appendChild(el("line", {x1:PADX, x2:W - PADX, y1:y, y2:y, stroke:"rgba(255,255,255,.07)", "stroke-dasharray":"4 8"}));
+      const t = el("text", {x:PADX - 14, y:y + 4, "text-anchor":"end", class:"mood-axis", "font-size":"11"});
+      t.textContent = v;
+      moodSvg.appendChild(t);
+    });
+
+    const line = smoothPath(pts);
+    // 面积
+    const areaD = line + ` L ${pts[pts.length - 1].x.toFixed(1)} ${(PADT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(PADT + plotH).toFixed(1)} Z`;
+    const area = el("path", {d:areaD, fill:"url(#areaGrad)", class:"mood-area"});
+    moodSvg.appendChild(area);
+
+    // 线
+    const path = el("path", {d:line, class:"mood-line"});
+    moodSvg.appendChild(path);
+
+    // 点 + 月份
+    const tip = document.getElementById("moodTip");
+    const chart = document.getElementById("moodChart");
+
+    pts.forEach((p, i) => {
+      const col = COLORS[p.d.type];
+      const g = el("g", {});
+      const halo = el("circle", {cx:p.x, cy:p.y, r:14, fill:col, opacity:"0", class:"mood-halo"});
+      halo.style.transition = "opacity .3s";
+      g.appendChild(halo);
+      const c = el("circle", {cx:p.x, cy:p.y, r:7, fill:"#0c0818", stroke:col, "stroke-width":"3.4", class:"mood-pt"});
+      c.style.transitionDelay = (i * 60) + "ms";
+      g.appendChild(c);
+      moodSvg.appendChild(g);
+
+      // 峰值数字（仅标 3 个高点）
+      if ([3, 4, 5, 11].includes(i)) {
+        const v = el("text", {x:p.x, y:p.y - 20, "text-anchor":"middle", class:"mood-val"});
+        v.textContent = p.d.v;
+        moodSvg.appendChild(v);
+      }
+
+      // 月份
+      const mt = el("text", {x:p.x, y:H - 22, "text-anchor":"middle", class:"mood-axis", "font-size":"12.5"});
+      mt.textContent = p.d.m;
+      moodSvg.appendChild(mt);
+
+      g.addEventListener("mouseenter", () => {
+        c.setAttribute("r", "10");
+        halo.setAttribute("opacity", ".22");
+        tip.innerHTML = `
+          <div class="h"><b>${p.d.m}</b> · 浓度 ${p.d.v}
+            <span class="mood-tag" style="background:${col};color:#160c22">${p.d.name}</span>
+          </div>
+          <div class="n">${p.d.quote}</div>
+          <div class="s">${p.d.v >= 85 ? "⚠ 浓度超标" : "记录在案"}</div>`;
+        const rect = c.getBoundingClientRect();
+        const host = chart.getBoundingClientRect();
+        let left = rect.left - host.left + rect.width / 2;
+        left = Math.max(110, Math.min(host.width - 110, left));
+        tip.style.left = left + "px";
+        tip.style.top = (rect.top - host.top - 10) + "px";
+        tip.classList.add("show");
+      });
+      g.addEventListener("mouseleave", () => {
+        c.setAttribute("r", "7");
+        halo.setAttribute("opacity", "0");
+        tip.classList.remove("show");
+      });
+    });
+
+    // 图例
+    const legend = document.getElementById("moodLegend");
+    const seen = {};
+    MOODS.forEach(d => {
+      if (seen[d.type]) return; seen[d.type] = 1;
+      const s = document.createElement("span");
+      s.innerHTML = `<i style="background:${COLORS[d.type]};box-shadow:0 0 10px ${COLORS[d.type]}"></i>${d.name}`;
+      legend.appendChild(s);
+    });
+
+    // 线长
+    requestAnimationFrame(() => {
+      const len = path.getTotalLength();
+      path.style.setProperty("--len", Math.ceil(len));
+      // 面积也要渐显（已由 .in 控制）
+    });
+  }
+  buildMood();
+  function animateMood(){ /* CSS 处理，占位 */ }
+
+  /* ---------------- S5 情绪成分 ---------------- */
+  function buildMix(){
+    const list = document.getElementById("mixList");
+    const svg = document.getElementById("donut");
+    const R = 88, C = 2 * Math.PI * R;
+    let acc = 0;
+    MIX.forEach((d, i) => {
+      const row = document.createElement("div");
+      row.className = "mix-row";
+      row.innerHTML = `
+        <span class="dot" style="background:${d.color};color:${d.color}"></span>
+        <span class="name">${d.name}</span>
+        <span class="quote">${d.quote}</span>
+        <span class="pct" style="color:${d.color}">${d.pct}%</span>
+        <span class="mix-bar"><i style="--w:${(d.pct / 32 * 100).toFixed(1)}%;background:linear-gradient(90deg,${d.color}55,${d.color})"></i></span>`;
+      list.appendChild(row);
+
+      const seg = el("circle", {
+        cx:120, cy:120, r:R,
+        stroke:d.color,
+        "stroke-dasharray":`0 ${C.toFixed(1)}`,
+        "stroke-dashoffset":(-acc * C / 100).toFixed(1),
+        "stroke-linecap":"butt",
+        class:"donut-seg"
+      });
+      seg.style.transitionDelay = (i * 90) + "ms";
+      seg.dataset.len = (d.pct / 100 * C).toFixed(1);
+      seg.dataset.gap = (C - d.pct / 100 * C + 1).toFixed(1);
+      seg.dataset.color = d.color;
+      seg.dataset.name = d.name;
+      seg.dataset.pct = d.pct;
+      svg.appendChild(seg);
+      acc += d.pct;
+
+      seg.addEventListener("mouseenter", () => { setDonutCenter(d.pct, d.name); seg.setAttribute("stroke-width", "32"); row.style.background = "rgba(255,255,255,.06)"; });
+      seg.addEventListener("mouseleave", () => { seg.setAttribute("stroke-width", "26"); row.style.background = ""; });
+    });
+    // 中心默认
+    setDonutCenter(32, "急躁");
+  }
+  function setDonutCenter(pct, label){
+    document.getElementById("donutPct").textContent = pct + "%";
+    document.getElementById("donutPct").style.color = "#fff";
+    document.getElementById("donutLabel").textContent = label;
+  }
+  let donutDone = false;
+  function animateDonut(){
+    if (donutDone) return; donutDone = true;
+    document.querySelectorAll(".donut-seg").forEach(seg => {
+      seg.setAttribute("stroke-dasharray", `${seg.dataset.len} ${seg.dataset.gap}`);
+    });
+  }
+  buildMix();
+
+  /* ---------------- S7 名场面展开 ---------------- */
+  document.querySelectorAll(".moment").forEach(card => {
+    card.addEventListener("click", () => card.classList.toggle("open"));
+  });
+
+  /* ---------------- S8 口头禅 ---------------- */
+  function buildCaps(){
+    const box = document.getElementById("capList");
+    const max = Math.max(...CAPS.map(c => c.n));
+    CAPS.forEach(c => {
+      const row = document.createElement("div");
+      row.className = "cap-row";
+      row.innerHTML = `
+        <span class="c">${c.t}</span>
+        <span class="n">${c.n} 次</span>
+        <span class="bar"><i style="--w:${(c.n / max * 100).toFixed(1)}%"></i></span>`;
+      box.appendChild(row);
+    });
+  }
+  buildCaps();
+
+  // 打字机
+  const twEl = document.getElementById("twText");
+  const TW_LINES = ["“还是不行。”", "“重新打包。”", "“顺便把那个也改了。”", "“先关 EXE。”", "“清理 debug 代码。”"];
+  let twIdx = 0, twChar = 0, twDel = false;
+  function typeLoop(){
+    const full = TW_LINES[twIdx];
+    if (!twDel){
+      twChar++;
+      twEl.textContent = full.slice(0, twChar);
+      if (twChar >= full.length){ twDel = true; setTimeout(typeLoop, 1500); return; }
+      setTimeout(typeLoop, 90 + Math.random() * 60);
+    } else {
+      twChar -= 2;
+      if (twChar <= 0){
+        twChar = 0; twDel = false; twIdx = (twIdx + 1) % TW_LINES.length;
+        twEl.textContent = "";
+        setTimeout(typeLoop, 280); return;
+      }
+      twEl.textContent = full.slice(0, twChar);
+      setTimeout(typeLoop, 26);
+    }
+  }
+  setTimeout(typeLoop, 600);
+
+  /* ---------------- S9 热力图 ---------------- */
+  function buildHeat(){
+    const heat = document.getElementById("heat");
+    const days = ["一","二","三","四","五","六","日"];
+    // 伪随机（固定种子）
+    let seed = 20261217;
+    function rnd(){ seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+
+    // 生成 7x24
+    const grid = [];
+    for (let d = 0; d < 7; d++){
+      const row = [];
+      for (let h = 0; h < 24; h++){
+        let base = 0.04;
+        const weekend = d >= 5;
+        if (h >= 9 && h <= 12) base = 0.34;
+        if (h >= 13 && h <= 18) base = weekend ? 0.46 : 0.52;
+        if (h >= 19 && h <= 22) base = 0.62;
+        if (h >= 23) base = 0.86;
+        if (h >= 0 && h <= 1) base = 0.80;
+        if (h >= 2 && h <= 7) base = 0.06;
+        if (weekend && h >= 10 && h <= 17) base = Math.max(base, 0.58);
+        let v = base + (rnd() - 0.5) * 0.26;
+        // 周四更忙
+        if (d === 3) v = Math.min(1, v * 1.12 + 0.08);
+        row.push(Math.max(0.02, Math.min(1, v)));
+      }
+      grid.push(row);
+    }
+
+    // 表头小时
+    const corner = document.createElement("div");
+    corner.className = "hl";
+    heat.appendChild(corner);
+    for (let h = 0; h < 24; h++){
+      const c = document.createElement("div");
+      c.className = "hour";
+      c.textContent = (h % 3 === 0) ? h : "";
+      heat.appendChild(c);
+    }
+    for (let d = 0; d < 7; d++){
+      const lbl = document.createElement("div");
+      lbl.className = "hl";
+      lbl.textContent = "周" + days[d];
+      heat.appendChild(lbl);
+      for (let h = 0; h < 24; h++){
+        const v = grid[d][h];
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        const light = 15 + v * 62;
+        const hue = 275 - v * 58;
+        cell.style.background = `hsl(${hue} 90% ${light}%)`;
+        cell.style.boxShadow = v > 0.8 ? `0 0 10px hsla(${hue},90%,60%,.6)` : "none";
+        cell.title = `周${days[d]} ${String(h).padStart(2,"0")}:00 · 活跃度 ${Math.round(v * 100)}`;
+        heat.appendChild(cell);
+      }
+    }
+  }
+  buildHeat();
+
+  /* ---------------- S10 雷达图 ---------------- */
+  function buildRadar(){
+    const svg = document.getElementById("radar");
+    const cx = 210, cy = 210, R = 135;
+    const axes = [
+      {k:"较真度", v:97}, {k:"仪式感", v:94}, {k:"闭环力", v:91},
+      {k:"发散力", v:78}, {k:"耐心", v:64}, {k:"心软度", v:55}
+    ];
+    const n = axes.length;
+    function pt(i, r){
+      const a = -Math.PI / 2 + (Math.PI * 2 * i) / n;
+      return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+    }
+    // 网格环
+    [0.25, 0.5, 0.75, 1].forEach(f => {
+      const p = axes.map((_, i) => pt(i, R * f).map(x => x.toFixed(1)).join(",")).join(" ");
+      svg.appendChild(el("polygon", {points:p, class:"radar-grid"}));
+    });
+    // 轴
+    axes.forEach((_, i) => {
+      const [x, y] = pt(i, R);
+      svg.appendChild(el("line", {x1:cx, y1:cy, x2:x, y2:y, class:"radar-axis"}));
+    });
+    // 数据多边形
+    const dp = axes.map((a, i) => pt(i, R * a.v / 100).map(x => x.toFixed(1)).join(",")).join(" ");
+    svg.appendChild(el("polygon", {points:dp, class:"radar-poly"}));
+    // 点 + 标签
+    axes.forEach((a, i) => {
+      const [x, y] = pt(i, R * a.v / 100);
+      svg.appendChild(el("circle", {cx:x, cy:y, r:4.2, class:"radar-dot"}));
+      const [lx, ly] = pt(i, R + 34);
+      const anchor = Math.abs(lx - cx) < 8 ? "middle" : (lx > cx ? "start" : "end");
+      const t = el("text", {x:lx, y:ly + 4, "text-anchor":anchor, class:"radar-lbl"});
+      t.textContent = a.k;
+      svg.appendChild(t);
+      const v = el("text", {x:lx, y:ly + 20, "text-anchor":anchor, class:"radar-val"});
+      v.textContent = a.v;
+      svg.appendChild(v);
+    });
+  }
+  buildRadar();
+
+  /* ---------------- S13 抽关键词 ---------------- */
+  const WORDS = [
+    {w:"先关 EXE 再说话", c:"2027 · 家规延续"},
+    {w:"闭环强迫症", c:"2027 · 治愈率 0%"},
+    {w:"定点爆破手", c:"2027 · 一次一个类型"},
+    {w:"人肉 A/B 测试机", c:"2027 · 精度 99.9%"},
+    {w:"贴纸美学鉴赏家", c:"2027 · 大标题加大字重"},
+    {w:"xxx 级保密员", c:"2027 · 报告里没有真名"},
+    {w:"再来一次的人", c:"2027 · 第 138 次打包"},
+    {w:"深夜建筑工", c:"2027 · 23:47 见"},
+    {w:"181 项全显示", c:"2027 · 一项都不能少"},
+    {w:"先放着，明天修", c:"2027 · 图片 A 仍健在"}
+  ];
+  const drawBtn = document.getElementById("drawBtn");
+  const drawResult = document.getElementById("drawResult");
+  let lastWord = -1;
+  drawBtn.addEventListener("click", () => {
+    let i;
+    do { i = Math.floor(Math.random() * WORDS.length); } while (i === lastWord && WORDS.length > 1);
+    lastWord = i;
+    const d = WORDS[i];
+    drawResult.innerHTML = `
+      <div class="word pop">${d.w}</div>
+      <div class="cap">${d.c}</div>`;
+  });
+})();
+</script>
+</body>
+</html>
